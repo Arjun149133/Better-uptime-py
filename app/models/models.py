@@ -34,7 +34,7 @@ class Website(SQLModel, table=True):
     ticks: List["Website_Ticks"] = Relationship(back_populates="website") 
     user: Optional[User] = Relationship(back_populates="websites")
 
-    created_at: datetime = Field(default=datetime.now)
+    created_at: datetime = Field(default_factory=datetime.now, nullable=False)
 
 class Region(SQLModel, table=True):
     __tablename__ = "regions"
@@ -56,6 +56,6 @@ class Website_Ticks(SQLModel, table=True):
     website: Optional[Website] = Relationship(back_populates="ticks")
     region: Optional[Region] = Relationship(back_populates="ticks") 
 
-    created_at: datetime = Field(default=datetime.now)
+    created_at: datetime = Field(default_factory=datetime.now, nullable=False)
 
 
